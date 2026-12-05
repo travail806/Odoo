@@ -1,6 +1,6 @@
 <odoo>
 	<template id="report_invoice_document_inherit_customed"
-              inherit_id="account.report_invoice_document" priority="20">
+              inherit_id="l10n_fr_account.report_invoice_document" priority="20">
 
 		<!-- Ajouter dans le bloc d'information le numéro de service, d'engagement et de marché" -->
 		<xpath expr="//div[@id='informations']" position="inside">

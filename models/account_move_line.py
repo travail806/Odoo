@@ -21,7 +21,7 @@ class AccountMoveLine(models.Model):
 
         local_tz = pytz.timezone('Europe/Paris')
         start_local = local_tz.localize(start_datetime)
-        end_local = local_tz.localize(end_datetime)
+        end_local = local_tz.localize( end_datetime.replace(hour=23, minute=59, second=0, microsecond=0))
             
         start_utc = start_local.astimezone(pytz.UTC).strftime("%Y-%m-%d %H:%M:%S")
         end_utc = end_local.astimezone(pytz.UTC).strftime("%Y-%m-%d %H:%M:%S")
