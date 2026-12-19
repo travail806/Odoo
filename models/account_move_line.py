@@ -1,8 +1,6 @@
 from odoo import models, fields, api
 import pytz
-
-from datetime import datetime
-
+from datetime import datetime, timedelta
 import logging
 import pprint
 
@@ -16,17 +14,17 @@ class AccountMoveLine(models.Model):
         # date conversion
 
         start_datetime = fields.Datetime.to_datetime(start_date)
-        end_datetime = fields.Datetime.to_datetime(end_date)
-        end_datetime = end_datetime.replace(hour=23, minute=59, second=0, microsecond=0)
-        _logger.info("Start Date - End Date : %s - %s", start_datetime,end_datetime)
-
-        local_tz = pytz.timezone('Europe/Paris')
-        start_local = local_tz.localize(start_datetime)
-        end_local = local_tz.localize( end_datetime)
+        end_datetime = fields.Datetime.to_datetime(end_date).replace(hour=23, minute=59, second=59)
+         
+        #local_tz = pytz.timezone('Europe/Paris')
+        #start_local = local_tz.localize(start_datetime)
+        #end_local = local_tz.localize( end_datetime)
             
-        start_utc = start_local.astimezone(pytz.UTC).strftime("%Y-%m-%d %H:%M:%S")
-        end_utc = end_local.astimezone(pytz.UTC).strftime("%Y-%m-%d %H:%M:%S")
+        start_utc = start_datetime.strftime("%Y-%m-%d %H:%M:%S")
+        end_utc = end_datetime.strftime("%Y-%m-%d %H:%M:%S")
         
+        _logger.info("Get Events Between : Start Date - End Date : %s - %s", start_utc,end_utc)
+
         # return a list of info about event in the given period
         all_events = []
 
