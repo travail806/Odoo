@@ -42,7 +42,8 @@ class AccountMove(models.Model):
     def _onchange_billing_start_date(self):
         if self.billing_start_date:
             last_day = calendar.monthrange(self.billing_start_date.year,self.billing_start_date.month)[1]
-            self.billing_end_date=self.billing_start_date.replace(day=last_day)
+            last_date = self.billing_start_date.replace(day=last_day, hour=23, minute=59, second=59, microsecond=59)
+            self.billing_end_date=last_date
 
     @api.constrains('billing_start_date', 'billing_end_date')
     def _check_billing_dates(self):
